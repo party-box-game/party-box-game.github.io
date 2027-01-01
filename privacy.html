@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Privacy Policy / Informativa sulla privacy - Party Box</title>
+<!-- NOME PRODOTTO: se cambia, aggiornarlo qui insieme a G.CONFIG.name in src/js/config.js (cerca "Party Box" in questo file e in terms.html). -->
+<style>
+ body{margin:0;background:#f4f1ea;color:#222;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+ main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+ h1{font-size:1.7em;margin:.3em 0}
+ h2{font-size:1.25em;margin:1.6em 0 .4em;border-bottom:2px solid #e0b100;padding-bottom:.15em}
+ h3{font-size:1.05em;margin:1.2em 0 .3em}
+ a{color:#0b57c8}
+ nav.top{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+ nav.top a{background:#fff;border:2px solid #222;border-radius:10px;padding:6px 14px;text-decoration:none;color:#222;font-weight:700}
+ ul{padding-left:1.2em} li{margin:.25em 0}
+ table{border-collapse:collapse;width:100%;font-size:.93em;margin:.6em 0}
+ th,td{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top}
+ th{background:#e9e4d6}
+ .box{background:#fff;border:2px solid #222;border-radius:12px;padding:10px 14px;margin:12px 0}
+ .small{font-size:.88em;color:#555}
+ hr{border:0;border-top:3px dashed #aaa;margin:44px 0 20px}
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><a href="#en">English</a><a href="#it">Italiano</a><a href="terms.html">Terms / Termini</a></nav>
+
+<!-- ===================================================== ENGLISH ===================================================== -->
+<section id="en" lang="en">
+<h1>Privacy Policy - Party Box</h1>
+<p class="small">Effective date: 1 January 2027 &middot; Last updated: 1 January 2027</p>
+
+<div class="box"><b>In short.</b> We do not have user accounts and we do not collect your name or email. Your progress is stored on your own device (or in the cloud save of the portal you play on). Third-party advertising is shown only in some versions (Android, CrazyGames, Playgama) and is handled by those companies. Online play goes through a small relay server of ours or connects players directly to each other, using public connection services: our relay, those services and, with direct connections, the other players in your room can see your IP address.</div>
+
+<h2>1. Who is responsible</h2>
+<p>The game "Party Box" (the "Game") is published by <b>Pietro Inglese</b> ("we", "us"). Contact for privacy questions: <a href="mailto:pitlab.dev@gmail.com">pitlab.dev@gmail.com</a>.</p>
+<p>The Game is aimed at players aged <b>13 and over</b> (see section 9).</p>
+
+<h2>2. Which version of the Game you use</h2>
+<table>
+<tr><th>Version</th><th>Ads</th><th>Online play</th><th>Where your saves live</th></tr>
+<tr><td>Web / installable web app (including the Microsoft Store package)</td><td>None</td><td>Yes</td><td>This browser or app, on your device</td></tr>
+<tr><td>Offline download (e.g. itch.io)</td><td>None</td><td>No network use</td><td>This browser, on your device</td></tr>
+<tr><td>Android app (Google Play)</td><td>Google AdMob (consent form where required); optional rewarded videos</td><td>Yes</td><td>The app, on your device</td></tr>
+<tr><td>CrazyGames</td><td>Ads shown by the CrazyGames SDK</td><td>Yes</td><td>CrazyGames cloud save (if you are logged in there) or your browser</td></tr>
+<tr><td>Playgama</td><td>Ads shown by Playgama Bridge</td><td>No</td><td>Playgama storage or your browser</td></tr>
+</table>
+
+<h2>3. Data we do NOT collect</h2>
+<ul>
+<li>We do not ask you to create an account, and we do not ask for your name, email, phone number, location, contacts, photos or microphone/camera.</li>
+<li>Our only server is the relay for online rooms (section 5): it passes messages between players and stores nothing. We do not use our own analytics, tracking cookies or profiling.</li>
+<li>Session statistics shown in the Game (matches played, wins, etc.) are kept <b>only on your device</b>. They are never sent anywhere unless you choose to export or copy them yourself.</li>
+</ul>
+
+<h2>4. Data stored on your device</h2>
+<p>The Game saves settings and progress (language, volume, accessibility options, coins, trophies, cosmetics, high scores, statistics, an automatically generated online nickname, and on Android a flag that you removed ads). These are stored with the storage of your browser or app (local storage), or, on CrazyGames and Playgama, with the portal's save feature. We cannot see this data. Section 10 explains how to delete it.</p>
+
+<h2>5. Online play</h2>
+<p>Online rooms use our relay server when it is available (see the list below); otherwise they are peer-to-peer: your device connects directly to the other players' devices using WebRTC. To make that first connection, the Game temporarily publishes a small encoded connection message (containing technical connection information, including network addresses, and a random session identifier) on <b>public</b> signaling services, using the room code as a key:</p>
+<ul>
+<li>public MQTT brokers: <b>broker.emqx.io</b> (EMQX) and <b>broker.hivemq.com</b> (HiveMQ);</li>
+<li>public WebTorrent trackers: <b>tracker.openwebtorrent.com</b> and <b>tracker.webtorrent.dev</b>;</li>
+<li>public STUN servers (to discover your public address): <b>stun.l.google.com</b> (Google) and <b>stun.cloudflare.com</b> (Cloudflare);</li>
+<li>a small relay server operated by us, reached through a Cloudflare tunnel: when available it forwards the messages of a room (moves, game state, predefined names and emotes) between players. It does not store them and does not log IP addresses. Traffic is encrypted in transit; Cloudflare and our server see your IP address while you play. If it is unavailable, players connect directly.</li>
+</ul>
+<p>These services are run by third parties and are not under our control; they may see your IP address and the technical messages, and have their own privacy policies. The encoding of the messages is obfuscation, not encryption: anyone who knows the room code could read them. Game traffic between players is encrypted by WebRTC (DTLS).</p>
+<p><b>Your IP address is visible to the other players in your room</b> (this is inherent to direct connections) and to the services listed above. Only join rooms with people you trust. Rooms are identified by a short numeric code; anyone who has the code can try to join.</p>
+<p>What is sent to other players: the nickname shown in the room, your game inputs/moves, and predefined emotes. <b>There is no free-text chat.</b> Nicknames are generated automatically from word lists (or, on CrazyGames, taken from your platform username).</p>
+<p>The room invite link (for example <i>.../?room=123456</i>) contains only the room code. If you share it, whoever receives it can join your room.</p>
+
+<h2>6. Advertising and purchases</h2>
+<h3>Android (Google AdMob and Google Play)</h3>
+<p>The Android app shows banner and interstitial ads and optional rewarded videos through <b>Google AdMob</b>. Google and its partners may process your advertising ID, approximate location derived from IP address, device and app information and interactions with ads, for ads, measurement, fraud prevention and diagnostics. Where required (EEA, UK, Switzerland and some other regions) a consent form (Google's User Messaging Platform) appears at first launch, and you can change your choice later from the privacy button in the Game's settings. See Google's information: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> and <a href="https://support.google.com/admob/answer/6128543">support.google.com/admob</a>. As the Game is for players 13+, ads are requested with a content level up to "Teen" and not as child-directed.</p>
+<p>The in-app purchase "Remove ads" (a one-time, non-consumable item) is handled entirely by <b>Google Play</b>. We do not receive your payment details; the app only checks with Google Play whether the item is owned and keeps a local flag. You can restore it from the Game's settings.</p>
+<h3>CrazyGames and Playgama</h3>
+<p>On <b>CrazyGames</b> and <b>Playgama</b>, advertising, consent management and any related data processing are done by those portals and their ad partners under their own policies (<a href="https://www.crazygames.com/privacy-policy">crazygames.com/privacy-policy</a>, <a href="https://playgama.com">playgama.com</a>). We do not receive personal data from them, except the username/language the portal's SDK gives the Game (used only to show your name and language locally and as an online nickname on CrazyGames).</p>
+<h3>Web, offline download, Microsoft Store</h3>
+<p>No advertising and no purchases.</p>
+
+<h2>7. Hosting and cookies</h2>
+<p>The web version is hosted on <b>GitHub Pages</b> (GitHub, Inc.), which receives your IP address and standard request data when you load the page, as any web host does, and has its own policy. The Game itself sets no tracking cookies and loads no external fonts, images or scripts (the CrazyGames and Playgama versions load the portal SDK from the portal). The installable web app stores a cache of the Game files on your device so it works offline.</p>
+
+<h2>8. Legal bases and retention (GDPR)</h2>
+<p>The only personal data that passes through us is your IP address, with the messages of your room, while you use our relay (section 5). This processing, and the one done by the services above, is based on the performance of the service you asked for (online play, purchases) and, for advertising, on your consent where required. Local data stays on your device until you delete it. We keep nothing on our servers.</p>
+
+<h2>9. Children</h2>
+<p>The Game is intended for players aged <b>13 or over</b> and is not directed at children. We do not knowingly collect data from children under 13. If you believe a child has used the Game in a way that involves personal data, contact us at the address above.</p>
+
+<h2>10. Your rights and how to delete your data</h2>
+<p>Under the GDPR and similar laws you may have the right to access, rectify, erase, restrict or port your data, to object to processing, to withdraw consent, and to complain to your data protection authority. Because we hold no personal data about you, there is usually nothing for us to provide or delete; for data held by third parties (Google, CrazyGames, Playgama, GitHub, public signaling services) please contact them directly.</p>
+<ul>
+<li><b>Delete local data:</b> clear the site data of the Game in your browser (or "Clear storage" for the app in Android Settings, or uninstall it). In the Game, the statistics screen has a reset button ("Azzera" / "Reset") for the statistics only.</li>
+<li><b>CrazyGames / Playgama saves:</b> use the portal's account tools or contact the portal.</li>
+<li><b>Advertising choices (Android):</b> the privacy button in the Game's settings, your Android ads settings (reset advertising ID), or Google's ad settings.</li>
+</ul>
+
+<h2>11. International transfers</h2>
+<p>Third-party services (Google, EMQX, HiveMQ, Cloudflare, GitHub, the portals) may process data outside your country, including outside the EEA, under their own safeguards.</p>
+
+<h2>12. Changes</h2>
+<p>We may update this policy, for example when we add features or change services. The date at the top shows the latest version; important changes will be shown in the Game or on the store page.</p>
+
+<h2>13. Contact</h2>
+<p><a href="mailto:pitlab.dev@gmail.com">pitlab.dev@gmail.com</a> &middot; Italy. Supervisory authority: <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a></p>
+
+</section>
+
+<hr>
+
+<!-- ===================================================== ITALIANO ===================================================== -->
+<section id="it" lang="it">
+<h1>Informativa sulla privacy - Party Box</h1>
+<p class="small">In vigore dal: 1 gennaio 2027 &middot; Ultimo aggiornamento: 1 gennaio 2027</p>
+
+<div class="box"><b>In breve.</b> Non ci sono account e non raccogliamo nome o email. I tuoi progressi restano sul tuo dispositivo (o nel salvataggio cloud del portale su cui giochi). La pubblicita' di terzi compare solo in alcune versioni (Android, CrazyGames, Playgama) ed e' gestita da quelle societa'. Il gioco online passa da un nostro piccolo server di inoltro o collega i giocatori direttamente tra loro, usando servizi di collegamento pubblici: il nostro server, quei servizi e, nei collegamenti diretti, gli altri giocatori della stanza possono vedere il tuo indirizzo IP.</div>
+
+<h2>1. Titolare</h2>
+<p>Il gioco "Party Box" (il "Gioco") e' pubblicato da <b>Pietro Inglese</b> ("noi"). Contatto per questioni di privacy: <a href="mailto:pitlab.dev@gmail.com">pitlab.dev@gmail.com</a>.</p>
+<p>Il Gioco e' pensato per giocatori di <b>13 anni o piu'</b> (vedi sezione 9).</p>
+
+<h2>2. Quale versione usi</h2>
+<table>
+<tr><th>Versione</th><th>Pubblicita'</th><th>Gioco online</th><th>Dove stanno i salvataggi</th></tr>
+<tr><td>Web / app web installabile (anche il pacchetto Microsoft Store)</td><td>Nessuna</td><td>Si'</td><td>Questo browser o app, sul tuo dispositivo</td></tr>
+<tr><td>Download offline (es. itch.io)</td><td>Nessuna</td><td>Nessun uso della rete</td><td>Questo browser, sul tuo dispositivo</td></tr>
+<tr><td>App Android (Google Play)</td><td>Google AdMob (modulo di consenso dove richiesto); video con premio facoltativi</td><td>Si'</td><td>L'app, sul tuo dispositivo</td></tr>
+<tr><td>CrazyGames</td><td>Annunci mostrati dall'SDK di CrazyGames</td><td>Si'</td><td>Salvataggio cloud CrazyGames (se hai fatto l'accesso) o il browser</td></tr>
+<tr><td>Playgama</td><td>Annunci mostrati da Playgama Bridge</td><td>No</td><td>Archivio di Playgama o il browser</td></tr>
+</table>
+
+<h2>3. Dati che NON raccogliamo</h2>
+<ul>
+<li>Non chiediamo di creare un account e non chiediamo nome, email, telefono, posizione, contatti, foto, microfono o fotocamera.</li>
+<li>Il nostro unico server e' quello di inoltro per le stanze online (sezione 5): passa i messaggi tra i giocatori e non conserva nulla. Non usiamo analisi o cookie di tracciamento nostri, ne' profilazione.</li>
+<li>Le statistiche di sessione mostrate nel Gioco (partite giocate, vittorie, ecc.) restano <b>solo sul tuo dispositivo</b> e non vengono inviate da nessuna parte, a meno che tu non le esporti o copi tu stesso.</li>
+</ul>
+
+<h2>4. Dati sul tuo dispositivo</h2>
+<p>Il Gioco salva impostazioni e progressi (lingua, volume, accessibilita', monete, trofei, cosmetici, record, statistiche, un soprannome online generato automaticamente e, su Android, l'indicazione che hai rimosso la pubblicita'). Sono memorizzati nell'archivio del browser o dell'app (local storage) oppure, su CrazyGames e Playgama, nella funzione di salvataggio del portale. Noi non possiamo vedere questi dati. La sezione 10 spiega come cancellarli.</p>
+
+<h2>5. Gioco online</h2>
+<p>Le stanze online usano il nostro server di inoltro quando e' disponibile (vedi l'elenco qui sotto); altrimenti sono peer-to-peer: il tuo dispositivo si collega direttamente a quelli degli altri giocatori con WebRTC. Per stabilire questa prima connessione il Gioco pubblica per breve tempo un piccolo messaggio codificato (con informazioni tecniche di connessione, inclusi indirizzi di rete, e un identificativo casuale di sessione) su servizi di segnalazione <b>pubblici</b>, usando il codice stanza come chiave:</p>
+<ul>
+<li>broker MQTT pubblici: <b>broker.emqx.io</b> (EMQX) e <b>broker.hivemq.com</b> (HiveMQ);</li>
+<li>tracker WebTorrent pubblici: <b>tracker.openwebtorrent.com</b> e <b>tracker.webtorrent.dev</b>;</li>
+<li>server STUN pubblici (per scoprire il tuo indirizzo pubblico): <b>stun.l.google.com</b> (Google) e <b>stun.cloudflare.com</b> (Cloudflare);</li>
+<li>un piccolo server di inoltro gestito da noi, raggiunto tramite un tunnel Cloudflare: quando e' disponibile inoltra i messaggi di una stanza (mosse, stato della partita, nomi ed emote predefiniti) tra i giocatori. Non li conserva e non registra gli indirizzi IP. Il traffico e' cifrato durante il trasporto; Cloudflare e il nostro server vedono il tuo indirizzo IP mentre giochi. Se non e' disponibile, i giocatori si collegano direttamente.</li>
+</ul>
+<p>Questi servizi sono gestiti da terzi, fuori dal nostro controllo; possono vedere il tuo indirizzo IP e i messaggi tecnici e hanno proprie informative. La codifica dei messaggi e' un'offuscazione, non una cifratura: chi conosce il codice stanza potrebbe leggerli. Il traffico di gioco tra i giocatori e' cifrato da WebRTC (DTLS).</p>
+<p><b>Il tuo indirizzo IP e' visibile agli altri giocatori della stanza</b> (e' inevitabile nelle connessioni dirette) e ai servizi elencati. Entra solo in stanze con persone di cui ti fidi. Le stanze sono identificate da un breve codice numerico: chiunque lo conosca puo' provare a entrare.</p>
+<p>Agli altri giocatori vengono inviati: il soprannome mostrato nella stanza, i tuoi comandi/mosse e le emote predefinite. <b>Non esiste una chat a testo libero.</b> I soprannomi sono generati da elenchi di parole (o, su CrazyGames, e' il nome utente della piattaforma).</p>
+<p>Il link d'invito (es. <i>.../?room=123456</i>) contiene solo il codice stanza: chi lo riceve puo' entrare nella tua stanza.</p>
+
+<h2>6. Pubblicita' e acquisti</h2>
+<h3>Android (Google AdMob e Google Play)</h3>
+<p>L'app Android mostra banner, interstitial e video con premio facoltativi tramite <b>Google AdMob</b>. Google e i suoi partner possono trattare ID pubblicitario, posizione approssimativa ricavata dall'IP, informazioni su dispositivo e app e interazioni con gli annunci, per pubblicita', misurazione, prevenzione delle frodi e diagnostica. Dove richiesto (SEE, Regno Unito, Svizzera e altre aree) al primo avvio compare un modulo di consenso (User Messaging Platform di Google) e puoi cambiare scelta dal pulsante privacy nelle impostazioni del Gioco. Informazioni di Google: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> e <a href="https://support.google.com/admob/answer/6128543">support.google.com/admob</a>. Poiche' il Gioco e' per 13+, gli annunci sono richiesti con contenuto fino a "Teen" e non come rivolti ai minori.</p>
+<p>L'acquisto in-app "Rimuovi pubblicita'" (una tantum, non consumabile) e' gestito interamente da <b>Google Play</b>. Non riceviamo i tuoi dati di pagamento: l'app verifica con Google Play se possiedi l'acquisto e conserva un'indicazione locale. Puoi ripristinarlo dalle impostazioni del Gioco.</p>
+<h3>CrazyGames e Playgama</h3>
+<p>Su <b>CrazyGames</b> e <b>Playgama</b> pubblicita', gestione del consenso e relativi trattamenti sono a cura di quei portali e dei loro partner, secondo le loro informative (<a href="https://www.crazygames.com/privacy-policy">crazygames.com/privacy-policy</a>, <a href="https://playgama.com">playgama.com</a>). Non riceviamo dati personali da loro, tranne nome utente e lingua che l'SDK del portale fornisce al Gioco (usati solo per mostrare nome e lingua in locale e come soprannome online su CrazyGames).</p>
+<h3>Web, download offline, Microsoft Store</h3>
+<p>Nessuna pubblicita' e nessun acquisto.</p>
+
+<h2>7. Hosting e cookie</h2>
+<p>La versione web e' ospitata su <b>GitHub Pages</b> (GitHub, Inc.), che riceve il tuo indirizzo IP e i normali dati di richiesta quando carichi la pagina, come ogni host web, e ha una propria informativa. Il Gioco non imposta cookie di tracciamento e non carica font, immagini o script esterni (le versioni CrazyGames e Playgama caricano l'SDK dal portale). L'app web installabile conserva sul dispositivo una copia dei file del Gioco per funzionare offline.</p>
+
+<h2>8. Basi giuridiche e conservazione (GDPR)</h2>
+<p>L'unico dato personale che passa da noi e' il tuo indirizzo IP, con i messaggi della tua stanza, mentre usi il nostro server di inoltro (sezione 5). Questo trattamento, e quello svolto dai servizi indicati, si fonda sull'esecuzione del servizio richiesto (gioco online, acquisti) e, per la pubblicita', sul tuo consenso dove richiesto. I dati locali restano sul tuo dispositivo finche' non li cancelli. Non conserviamo nulla sui nostri server.</p>
+
+<h2>9. Minori</h2>
+<p>Il Gioco e' pensato per giocatori di <b>13 anni o piu'</b> e non e' rivolto ai bambini. Non raccogliamo consapevolmente dati di minori di 13 anni. Se ritieni che un minore abbia usato il Gioco in modo che comporti dati personali, scrivici all'indirizzo sopra.</p>
+
+<h2>10. I tuoi diritti e come cancellare i dati</h2>
+<p>Ai sensi del GDPR e di leggi simili puoi avere diritto di accesso, rettifica, cancellazione, limitazione, portabilita', opposizione, revoca del consenso e reclamo al Garante o all'autorita' del tuo paese. Poiche' non deteniamo dati personali su di te, di norma non c'e' nulla da fornire o cancellare; per i dati in mano a terzi (Google, CrazyGames, Playgama, GitHub, servizi di segnalazione pubblici) rivolgiti direttamente a loro.</p>
+<ul>
+<li><b>Cancellare i dati locali:</b> cancella i dati del sito del Gioco nel browser (o "Cancella dati" dell'app nelle impostazioni di Android, oppure disinstalla). Nel Gioco la schermata delle statistiche ha un pulsante "Azzera" solo per le statistiche.</li>
+<li><b>Salvataggi CrazyGames / Playgama:</b> usa gli strumenti dell'account del portale o contattalo.</li>
+<li><b>Scelte sulla pubblicita' (Android):</b> pulsante privacy nelle impostazioni del Gioco, impostazioni annunci di Android (reimposta ID pubblicitario) o impostazioni annunci di Google.</li>
+</ul>
+
+<h2>11. Trasferimenti internazionali</h2>
+<p>I servizi di terzi (Google, EMQX, HiveMQ, Cloudflare, GitHub, i portali) possono trattare dati fuori dal tuo paese, anche fuori dal SEE, con le garanzie proprie.</p>
+
+<h2>12. Modifiche</h2>
+<p>Possiamo aggiornare questa informativa, ad esempio quando aggiungiamo funzioni o cambiamo servizi. La data in alto indica l'ultima versione; le modifiche importanti saranno mostrate nel Gioco o nella pagina dello store.</p>
+
+<h2>13. Contatti</h2>
+<p><a href="mailto:pitlab.dev@gmail.com">pitlab.dev@gmail.com</a> &middot; Italia. Autorita' di controllo: <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a></p>
+</section>
+<p class="small"><a href="#en">English</a> &middot; <a href="#it">Italiano</a> &middot; <a href="terms.html">Terms / Termini</a></p>
+</main>
+</body>
+</html>

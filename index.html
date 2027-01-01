@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Party Box</title>
+<link rel="stylesheet" href="css/style.css?v=1.2.0-803de621">
+<link rel="stylesheet" href="css/mobile.css?v=1.2.0-803de621">
+<meta name="theme-color" content="#4C6FFF">
+<script>if(location.protocol==='file:')new MutationObserver(function(m,o){var l=document.querySelector('link[rel=manifest]');if(l){l.remove();o.disconnect()}}).observe(document.documentElement,{childList:true,subtree:true})</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<canvas id="bgc" aria-hidden="true"></canvas>
+<div id="hub">
+  <div id="hubScroll">
+    <div class="wrap">
+      <header class="top">
+        <canvas id="logo" width="120" height="120" aria-hidden="true"></canvas>
+        <div class="titles">
+          <h1 id="appName"></h1>
+          <p data-i18n="ui.subtitle"></p>
+        </div>
+        <div class="topbtns">
+          <button id="btnOnline" class="btn big teal" data-i18n-title="on.title" hidden><span aria-hidden="true">🌐</span> <span class="lbl" data-i18n="on.btn"></span></button>
+          <button id="btnMix" class="btn big orange" data-i18n-title="ui.mix"><span aria-hidden="true">⚡</span> <span class="lbl" data-i18n="ui.mix"></span></button>
+          <button id="btnCheer" class="btn big purple" data-i18n-title="ui.cheer"><span aria-hidden="true">📣</span> <span class="lbl" data-i18n="ui.cheer"></span></button>
+          <button id="btnCup" class="btn big gold" data-i18n-title="ui.cup"><span aria-hidden="true">🏆</span> <span class="lbl" data-i18n="ui.cup"></span></button>
+          <button id="btnShop" class="btn big pink" data-i18n-title="shop.title"><span aria-hidden="true">🛍️</span> <span class="lbl" data-i18n="shop.btn"></span></button>
+          <button id="btnSet" class="btn round" data-i18n-title="ui.settings">⚙</button>
+          <button id="btnMute" class="btn round" data-i18n-title="ui.audio">🔊</button>
+        </div>
+      </header>
+      <nav class="filters">
+        <button class="chip on" data-f="all" data-i18n="ui.filterAll"></button>
+        <button class="chip" data-f="puzzle" data-i18n="ui.filterClassic"></button>
+        <button class="chip" data-f="party" data-i18n="ui.filterParty"></button>
+      </nav>
+      <main id="grid"></main>
+      <footer data-i18n="ui.footer"></footer>
+    </div>
+  </div>
+  <div id="adMenu" class="adslot" hidden></div>
+</div>
+
+<div id="gameView" hidden>
+  <canvas id="cv"></canvas>
+  <div class="gbar">
+    <button id="btnPause" class="btn round small" data-i18n-title="ui.pause">❚❚</button>
+    <button id="btnMute2" class="btn round small" data-i18n-title="ui.audio">🔊</button>
+  </div>
+  <div class="speedbar" id="speedbar" hidden>
+    <span class="sblabel" id="sbLabel">🎲</span>
+    <button class="sb on" data-sp="1">x1</button><button class="sb" data-sp="2">x2</button><button class="sb" data-sp="3">x3</button>
+    <button class="sb skip" id="btnSkip"><span aria-hidden="true">⏭</span> <span data-i18n="ui.skip"></span></button>
+  </div>
+  <div class="skipnote" id="skipNote" hidden data-i18n="ui.calculating"></div>
+  <div id="intro" hidden>
+    <div class="in-card">
+      <div id="introBody"></div>
+      <div class="in-bar"><i id="introBar"></i></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" hidden><div class="panel" id="panel"></div><div id="adResults" class="adslot res" hidden></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="game.js?v=1.2.0-803de621"></script>
+</body>
+</html>
