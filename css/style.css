@@ -441,15 +441,24 @@ body.kbd .lb-x:focus,body.kbd .lg:focus,body.kbd .em:focus{outline:4px solid #FF
   .lb-main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 }
 
-/* video tutorial del primo avvio (tutorial.js) */
-#tutorial{margin:auto;border:0;border-radius:22px;padding:14px 18px;width:min(900px,94vw,calc((100vh - 130px)*16/9 + 36px));max-height:98vh;background:#fff;color:#2B2D42;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.22)}
+/* video tutorial (tutorial.js): video, sotto la barra del tempo coi comandi */
+#tutorial{margin:auto;border:0;border-radius:22px;padding:14px 18px;width:min(960px,94vw,calc((100vh - 134px)*16/9 + 36px));max-width:none;max-height:98vh;background:#fff;color:#2B2D42;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.22);overflow:hidden}
 #tutorial::backdrop{background:rgba(18,22,52,.72)}
 #tutorial h2{margin:0 0 8px;font-size:22px}
-@media (max-height:480px){#tutorial{padding:8px 14px}#tutorial h2{display:none}#tutorial .tu-v{margin-bottom:8px}#tutorial .tu-l .opt{padding:4px 10px;min-height:36px;font-size:14px}}
-#tutorial .tu-l{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
-#tutorial[open]{display:flex;flex-direction:column;align-items:center}
-#tutorial .tu-v{flex:0 1 auto;min-height:0;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#1B2140;margin-bottom:12px}
+#tutorial .tu-v{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#1B2140;cursor:pointer}
 #tutorial video{width:100%;height:100%;display:block;object-fit:contain}
+#tutorial .tu-big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.92);font-size:38px;line-height:84px;padding-left:6px;pointer-events:none}
+#tutorial .tu-big[hidden]{display:none}
+#tutorial .tu-b{display:flex;align-items:center;gap:10px;margin-top:10px}
+#tutorial .tu-i{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#EEF2FF;color:#2B2D42;font-size:18px;cursor:pointer;padding:0}
+#tutorial .tu-t{flex:none;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tutorial #tuGo{flex:none;min-height:44px;white-space:nowrap}
+#tutorial #tuGo:disabled{filter:grayscale(1);opacity:.45;cursor:default}
+#tutorial #tuBar{flex:1 1 60px;min-width:60px;height:44px;margin:0;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none;background:linear-gradient(90deg,#2E86FF var(--p,0%),#A9C8FF var(--p,0%) var(--m,0%),#DDE2F0 var(--m,0%)) center/100% 10px no-repeat;border-radius:5px}
+#tutorial #tuBar::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#2E86FF;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#tutorial #tuBar::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#2E86FF;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+@media (max-height:480px){#tutorial{padding:8px 12px;width:min(94vw,calc((100vh - 84px)*16/9 + 24px))}#tutorial h2{display:none}}
+@media (max-width:520px){#tutorial .tu-b{flex-wrap:wrap;justify-content:center}#tutorial #tuGo{flex-basis:100%}}
 .tu-no{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff}
 .tu-no span{font-size:54px;line-height:1}
 
