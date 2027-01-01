@@ -447,7 +447,7 @@ body.kbd .lb-x:focus,body.kbd .lg:focus,body.kbd .em:focus{outline:4px solid #FF
 #tutorial h2{margin:0 0 8px;font-size:22px}
 #tutorial .tu-v{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#1B2140;cursor:pointer}
 #tutorial video{width:100%;height:100%;display:block;object-fit:contain}
-#tutorial .tu-big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.92);font-size:38px;line-height:84px;padding-left:6px;pointer-events:none}
+#tutorial .tu-big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.92);color:#2B2D42;font-size:38px;line-height:84px;padding-left:6px;pointer-events:none}
 #tutorial .tu-big[hidden]{display:none}
 #tutorial .tu-b{display:flex;align-items:center;gap:10px;margin-top:10px}
 #tutorial .tu-i{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#EEF2FF;color:#2B2D42;font-size:18px;cursor:pointer;padding:0}
@@ -458,6 +458,12 @@ body.kbd .lb-x:focus,body.kbd .lg:focus,body.kbd .em:focus{outline:4px solid #FF
 #tutorial #tuBar::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#2E86FF;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 #tutorial #tuBar::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#2E86FF;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 @media (max-height:480px){#tutorial{padding:8px 12px;width:min(94vw,calc((100vh - 84px)*16/9 + 24px))}#tutorial h2{display:none}}
+/* telefono e tablet: tutto lo schermo, il video piu' grande possibile sopra la barra */
+#tutorial.tu-full{width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none;background:#0E1230;color:#fff;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#tutorial.tu-full[open]{display:flex;flex-direction:column}
+#tutorial.tu-full h2{display:none}
+#tutorial.tu-full .tu-v{flex:1 1 0;min-height:0;aspect-ratio:auto;border-radius:0;background:none}
+#tutorial.tu-full .tu-b{flex:none;margin:0;padding:3px 12px}
 @media (max-width:520px){#tutorial .tu-b{flex-wrap:wrap;justify-content:center}#tutorial #tuGo{flex-basis:100%}}
 .tu-no{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff}
 .tu-no span{font-size:54px;line-height:1}
