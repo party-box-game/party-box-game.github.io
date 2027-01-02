@@ -3,7 +3,7 @@
 body.m-ui,body.m-pc{
   --ink:#2B2D42;--mute:#5b6583;--ghost:#E8ECFA;--opt:#EEF1FB;--soft:#F3F5FC;--blue:#2E86FF;--green:#2ED573;--gold:#FFC83D;--gold-ink:#5a3b00;--purple:#8A5CFF;--orange:#FF8A3D;--red:#FF4757;
   --s1:14px;--s2:16px;--s3:20px;--s4:28px;--tap:48px;--g:8px;--r:16px;--z:1;
-  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
+  --st:var(--sat);--sb:var(--sab);--sl:var(--sal);--sr:var(--sar);
   /* stesso margine sui due lati (il più grande): il contenuto resta al centro dello schermo fisico */
   --m:max(20px,var(--sl),var(--sr))}
 body.m-ui{touch-action:none;overscroll-behavior:none}
@@ -18,14 +18,14 @@ body.m-tall{--s1:17px;--s2:20px;--s3:28px;--s4:44px;--tap:64px}
 /* ---------- contenitori: menu (#mHub) e modale a tutto schermo ---------- */
 .m-ui #hubScroll{display:none}
 #mHub{flex:1;min-height:0;position:relative}
-.m-ui #adMenu{width:320px;height:50px;margin:8px auto calc(6px + env(safe-area-inset-bottom))}
+.m-ui #adMenu{width:320px;height:50px;margin:8px auto calc(6px + var(--sab))}
 .m-modal #hub{visibility:hidden}
 .m-modal #modal{flex-direction:column;gap:0;padding:0;background:none;backdrop-filter:none;animation:none}
 .m-modal #hub[hidden]~#modal{background:rgba(18,22,52,.72);backdrop-filter:blur(3px)}
 .m-modal.m-clear #hub[hidden]~#modal{background:rgba(18,22,52,.15);backdrop-filter:none}
 .m-modal .gbar{visibility:hidden}
 .m-modal #panel{flex:1;min-height:0;width:100%!important;max-width:none;max-height:none;height:auto!important;padding:0!important;background:none;border-radius:0;box-shadow:none;overflow:hidden;animation:none;position:relative;display:block!important}
-.m-modal #adResults{width:320px;height:50px;margin:8px auto calc(6px + env(safe-area-inset-bottom))}
+.m-modal #adResults{width:320px;height:50px;margin:8px auto calc(6px + var(--sab))}
 #mRotate{display:none;position:fixed;inset:0;z-index:99;background:var(--accent,#4C6FFF);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:20px;text-align:center;padding:24px}
 #mRotate span{font-size:64px;transform:rotate(90deg)}
 .m-port #hub:not([hidden])~#mRotate{display:flex}          /* solo nei menu: mai sopra una partita */

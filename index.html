@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Party Box</title>
-<link rel="stylesheet" href="css/style.css?v=1.2.0-0909a159">
-<link rel="stylesheet" href="css/mobile.css?v=1.2.0-0909a159">
+<link rel="stylesheet" href="css/style.css?v=1.2.0-2251dedc">
+<link rel="stylesheet" href="css/mobile.css?v=1.2.0-2251dedc">
 <meta name="theme-color" content="#4C6FFF">
 <script>if(location.protocol==='file:')new MutationObserver(function(m,o){var l=document.querySelector('link[rel=manifest]');if(l){l.remove();o.disconnect()}}).observe(document.documentElement,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,6 +15,29 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>(function () {
+if (window.top !== window || !/iPhone|iPod/.test(navigator.userAgent) || !/^https?:$/.test(location.protocol)) return;
+document.write('<plaintext hidden>');   // il resto della pagina diventa testo: il gioco si carica solo nella cornice
+document.addEventListener('DOMContentLoaded', function () {
+var root = document.documentElement, body = document.body, f = document.createElement('iframe'), probe = document.createElement('div'), u = new URL(location.href);
+u.searchParams.set('in', u.searchParams.get('in') === '1' ? '2' : '1');   // un indirizzo uguale a quello della pagina verrebbe rifiutato
+root.style.cssText = 'overflow:hidden;overscroll-behavior:none'; body.textContent = '';
+body.style.cssText = 'margin:0;position:fixed;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none';
+probe.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+f.allow = 'autoplay; fullscreen; gamepad; clipboard-read; clipboard-write; web-share; screen-wake-lock'; f.title = document.title;
+function fit() {
+var w = body.clientWidth, h = body.clientHeight, port = h > w, c = getComputedStyle(probe), s = [c.paddingTop, c.paddingRight, c.paddingBottom, c.paddingLeft];
+f.style.cssText = 'position:absolute;left:0;top:0;border:0;display:block;transform-origin:0 0;' +
+(port ? 'width:' + h + 'px;height:' + w + 'px;transform:translateX(' + w + 'px) rotate(90deg)' : 'width:' + w + 'px;height:' + h + 'px');
+if (port) s = [s[1], s[2], s[3], s[0]];   // sopra, destra, sotto, sinistra visti dal gioco girato
+try { ['--sat', '--sar', '--sab', '--sal'].forEach(function (k, i) { f.contentDocument.documentElement.style.setProperty(k, s[i]); }); } catch (e) { }
+}
+f.addEventListener('load', fit); window.addEventListener('resize', fit); window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
+if (window.ResizeObserver) new ResizeObserver(fit).observe(body);
+f.src = u.href; body.appendChild(probe); body.appendChild(f); fit();
+});
+})();
+</script>
 </head>
 <body>
 <canvas id="bgc" aria-hidden="true"></canvas>
@@ -153,6 +176,6 @@
 
 
 
-<script src="game.js?v=1.2.0-0909a159"></script>
+<script src="game.js?v=1.2.0-2251dedc"></script>
 </body>
 </html>
