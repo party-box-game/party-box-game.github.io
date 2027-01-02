@@ -1,7 +1,7 @@
 /* Party Box — service worker (generato da tools/build.mjs). Cache versionata: ogni versione ha la sua. */
 'use strict';
-const PREFIX = "partybox-", CACHE = PREFIX + "1.2.0-2251dedc";
-const PRECACHE = ["./","index.html","game.js?v=1.2.0-2251dedc","css/style.css?v=1.2.0-2251dedc","css/mobile.css?v=1.2.0-2251dedc","audio/menu.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-512-maskable.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
+const PREFIX = "partybox-", CACHE = PREFIX + "1.2.0-65704f7c";
+const PRECACHE = ["./","index.html","game.js?v=1.2.0-65704f7c","css/style.css?v=1.2.0-65704f7c","css/mobile.css?v=1.2.0-65704f7c","audio/menu.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-512-maskable.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
